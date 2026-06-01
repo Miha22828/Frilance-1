@@ -141,19 +141,23 @@ button {
   width: 100%;
   overflow: hidden;
   background: linear-gradient(180deg, #fff 0%, #f4f4f4 100%);
+  overscroll-behavior-x: contain;
 }
 .info__slider-track {
   display: flex;
   width: 100%;
+  touch-action: pan-y;
+  will-change: transform;
 }
 .information {
-  min-width: 100%;
+  flex: 0 0 100%;
+  width: 100%;
   padding: 80px 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 40px;
-  flex-shrink: 0;
+  box-sizing: border-box;
 }
 .info__content {
   flex: 1;

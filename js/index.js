@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!track || slides.length === 0) return;
 
   function getSlideWidth() {
-    return window.innerWidth;
+    return track.parentElement.offsetWidth;
   }
 
   function updateSlider(index, animate = true) {
@@ -52,8 +52,10 @@ document.addEventListener("DOMContentLoaded", () => {
     startX = getPositionX(e);
     clearInterval(timer);
     track.style.transition = 'none';
+    track.style.cursor = 'grabbing';
     prevTranslate = currentTranslate;
     animationId = requestAnimationFrame(animation);
+    track.style.userSelect = 'none';
   }
 
   function onMove(e) {
@@ -66,15 +68,22 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!isDragging) return;
     isDragging = false;
     cancelAnimationFrame(animationId);
-    
+    track.style.cursor = 'grab';
+    track.style.userSelect = '';
+
+    const slideWidth = getSlideWidth();
     const movedBy = currentTranslate - prevTranslate;
     
+    const maxTranslate = 0;
+    const minTranslate = -(slides.length - 1) * slideWidth;
+    currentTranslate = Math.max(minTranslate, Math.min(maxTranslate, currentTranslate));
+
     if (movedBy < -50 && currentSlide < slides.length - 1) {
       currentSlide++;
     } else if (movedBy > 50 && currentSlide > 0) {
       currentSlide--;
     }
-    
+
     updateSlider(currentSlide);
     startTimer();
   }
