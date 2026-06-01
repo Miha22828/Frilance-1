@@ -2,20 +2,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const track = document.querySelector('.info__slider-track');
   const slides = document.querySelectorAll('.information');
   const dots = document.querySelectorAll('.info__dot');
-  
+  const burgerBtn = document.querySelector('.header__burger');
+  const navLinks = document.querySelector('.header__navLinks');
+  const overlay = document.querySelector('.sidebar-overlay');
+  const scrollBtn = document.querySelector('.scroll-to-top');
+  const body = document.body;
+
   let currentSlide = 0;
   let timer;
-  
   let isDragging = false;
   let startX = 0;
   let currentTranslate = 0;
   let prevTranslate = 0;
   let animationId = 0;
 
-  track.addEventListener('dragstart', (e) => e.preventDefault());
+  if (!track || slides.length === 0) return;
 
   function getSlideWidth() {
-    return track.parentElement.offsetWidth;
+    return window.innerWidth;
   }
 
   function updateSlider(index, animate = true) {
@@ -23,50 +27,54 @@ document.addEventListener("DOMContentLoaded", () => {
     currentTranslate = -currentSlide * getSlideWidth();
     prevTranslate = currentTranslate;
     
-    track.style.transition = animate ? 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)' : 'none';
+    track.style.transition = animate ? 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)' : 'none';
     track.style.transform = `translateX(${currentTranslate}px)`;
     
-    dots.forEach(dot => dot.classList.remove('info__dot_active'));
-    if (dots[currentSlide]) dots[currentSlide].classList.add('info__dot_active');
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('info__dot_active', i === currentSlide);
+    });
   }
 
   function startTimer() {
     clearInterval(timer);
     timer = setInterval(() => {
-      updateSlider((currentSlide + 1) % slides.length);
+      const nextSlide = (currentSlide + 1) % slides.length;
+      updateSlider(nextSlide);
     }, 4000);
   }
 
-  function getPositionX(event) {
-    return event.type.includes('mouse') ? event.clientX : event.touches[0].clientX;
+  function getPositionX(e) {
+    return e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
   }
 
-  function onStart(event) {
+  function onStart(e) {
     isDragging = true;
-    startX = getPositionX(event);
+    startX = getPositionX(e);
     clearInterval(timer);
     track.style.transition = 'none';
-    track.style.cursor = 'grabbing';
     prevTranslate = currentTranslate;
     animationId = requestAnimationFrame(animation);
   }
 
-  function onMove(event) {
+  function onMove(e) {
     if (!isDragging) return;
-    const currentX = getPositionX(event);
-    currentTranslate = prevTranslate + (currentX - startX);
+    const delta = getPositionX(e) - startX;
+    currentTranslate = prevTranslate + delta;
   }
 
   function onEnd() {
     if (!isDragging) return;
     isDragging = false;
     cancelAnimationFrame(animationId);
-    track.style.cursor = 'grab';
-
+    
     const movedBy = currentTranslate - prevTranslate;
-    if (movedBy < -50 && currentSlide < slides.length - 1) currentSlide++;
-    else if (movedBy > 50 && currentSlide > 0) currentSlide--;
-
+    
+    if (movedBy < -50 && currentSlide < slides.length - 1) {
+      currentSlide++;
+    } else if (movedBy > 50 && currentSlide > 0) {
+      currentSlide--;
+    }
+    
     updateSlider(currentSlide);
     startTimer();
   }
@@ -80,32 +88,66 @@ document.addEventListener("DOMContentLoaded", () => {
 
   track.addEventListener('mousedown', onStart);
   track.addEventListener('touchstart', onStart, { passive: true });
-
   window.addEventListener('mousemove', onMove);
   window.addEventListener('touchmove', onMove, { passive: true });
-
   window.addEventListener('mouseup', onEnd);
   window.addEventListener('touchend', onEnd);
 
   dots.forEach(dot => {
-    dot.addEventListener('click', (e) => {
-      updateSlider(parseInt(e.target.dataset.index));
+    dot.addEventListener('click', () => {
+      const index = parseInt(dot.dataset.index);
+      updateSlider(index);
       startTimer();
     });
   });
 
-  window.addEventListener('resize', () => updateSlider(currentSlide, false));
+  window.addEventListener('resize', () => {
+    updateSlider(currentSlide, false);
+  });
 
   track.style.cursor = 'grab';
   updateSlider(0);
   startTimer();
 
-  const scrollBtn = document.querySelector('.scroll-to-top');
+  if (burgerBtn && navLinks) {
+    function openMenu() {
+      navLinks.classList.add('active');
+      overlay.classList.add('active');
+      burgerBtn.classList.add('active');
+      body.classList.add('body-lock');
+    }
+    
+    function closeMenu() {
+      navLinks.classList.remove('active');
+      overlay.classList.remove('active');
+      burgerBtn.classList.remove('active');
+      body.classList.remove('body-lock');
+    }
+    
+    burgerBtn.addEventListener('click', () => {
+      if (navLinks.classList.contains('active')) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+    
+    overlay.addEventListener('click', closeMenu);
+    
+    navLinks.querySelectorAll('.header__link').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+  }
+
   if (scrollBtn) {
     window.addEventListener('scroll', () => {
-      scrollBtn.classList.toggle('visible', window.scrollY > 300);
-    });
-
+      if (window.scrollY > 300) {
+        scrollBtn.classList.add('visible');
+      } else {
+        scrollBtn.classList.remove('visible');
+      }
+    }, { passive: true });
+    
     scrollBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });

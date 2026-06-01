@@ -12,87 +12,62 @@
         <img class="header__logoImg" src="../assets/Icon.png" alt="logo" />
         <h3 class="header__logoTitle">Nexcent</h3>
       </div>
-      <div class="header__navLinks">
-        <nav class="header__links">
-          <a href="#">Home</a>
-          <a href="#">Features</a>
-          <a href="#">Community</a>
-          <a href="#">Blog</a>
-          <a href="#">Pricing</a>
-          <button class="header__registerButton">Register Now →</button>
-        </nav>
-      </div>
+      <button class="header__burger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="header__navLinks">
+        <a href="#" class="header__link">Home</a>
+        <a href="#" class="header__link">Features</a>
+        <a href="#" class="header__link">Community</a>
+        <a href="#" class="header__link">Blog</a>
+        <a href="#" class="header__link">Pricing</a>
+        <button class="header__registerButton">Register Now →</button>
+      </nav>
     </header>
+    <div class="sidebar-overlay"></div>
     <main class="main">
-      <!-- первый элемент -->
       <section class="info">
         <div class="info__slider-track">
           <div class="information">
-            <div class="info__textContainer">
-              <div class="info__bigTextBlock">
-                <span class="info__blackBigText text"
-                  >Lessons and insights</span
-                >
-                <span class="info__greenBigText text">from 8 years</span>
+            <div class="info__content">
+              <div class="info__textContainer">
+                <div class="info__bigTextBlock">
+                  <span class="info__blackBigText">Lessons and insights</span>
+                  <span class="info__greenBigText">from 8 years</span>
+                </div>
+                <p class="info__text text">Where to grow your business as a photographer: site or social media?</p>
+                <button class="info__regButton regButton">Register</button>
               </div>
-              <div>
-                <p class="text">
-                  Where to grow your business as a photographer: site or social
-                  media?
-                </p>
-              </div>
-              <button class="info__regButton regButton">Register</button>
             </div>
-            <div>
-              <img src="../assets/section_info.svg" alt="info" />
+            <div class="info__imageBlock">
+              <img src="../assets/section_info.svg" alt="info" class="info__image" />
             </div>
           </div>
-          <!-- второй элемент -->
           <div class="information">
-            <div class="info2__Img"></div>
-            <div class="info__textContainer">
-              <div class="info2__bigTextBlock">
-                <span class="info__blackBigText text"
-                  >The unseen of spending three years at Pixelgrade</span
-                >
+            <div class="info__content">
+              <div class="info__textContainer">
+                <div class="info__bigTextBlock">
+                  <span class="info__blackBigText">The unseen of spending three years at Pixelgrade</span>
+                </div>
+                <p class="info__text text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet justo ipsum.</p>
+                <button class="info__regButton regButton">Learn more</button>
               </div>
-              <div>
-                <p class="info__text text">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                  sit amet justo ipsum. Sed accumsan quam vitae est varius
-                  fringilla. Pellentesque placerat vestibulum lorem sed porta.
-                  Nullam mattis tristique iaculis. Nullam pulvinar sit amet
-                  risus pretium auctor. Etiam quis massa pulvinar, aliquam quam
-                  vitae, tempus sem. Donec elementum pulvinar odio
-                </p>
-              </div>
-              <button class="info__regButton regButton">Learn more</button>
             </div>
+            <div class="info__imageBlock info2__Img"></div>
           </div>
-          <!-- третий элемент -->
           <div class="information">
-            <div class="info3__Img"></div>
-            <div class="info__textContainer">
-              <div class="info2__bigTextBlock">
-                <span class="info__blackBigText text"
-                  >How to design your site footer like we did</span
-                >
+            <div class="info__content">
+              <div class="info__textContainer">
+                <div class="info__bigTextBlock">
+                  <span class="info__blackBigText">How to design your site footer like we did</span>
+                </div>
+                <p class="info__text text">Donec a eros justo. Fusce egestas tristique ultrices.</p>
+                <button class="info__regButton regButton">Learn more</button>
               </div>
-              <div>
-                <p class="info__text text">
-                  Donec a eros justo. Fusce egestas tristique ultrices. Nam
-                  tempor, augue nec tincidunt molestie, massa nunc varius arcu,
-                  at scelerisque elit erat a magna. Donec quis erat at libero
-                  ultrices mollis. In hac habitasse platea dictumst. Vivamus
-                  vehicula leo dui, at porta nisi facilisis finibus. In euismod
-                  augue vitae nisi ultricies, non aliquet urna tincidunt.
-                  Integer in nisi eget nulla commodo faucibus efficitur quis
-                  massa. Praesent felis est, finibus et nisi ac, hendrerit
-                  venenatis libero. Donec consectetur faucibus ipsum id gravida.
-                </p>
-              </div>
-              <button class="info__regButton regButton">Learn more</button>
             </div>
+            <div class="info__imageBlock info3__Img"></div>
           </div>
         </div>
         <div class="info__dots">
@@ -104,95 +79,38 @@
       <section class="clients">
         <div class="clients__blockTitle">
           <h3 class="clients__blackText sectionTitle">Our Clients</h3>
-          <p class="text">
-            We have been working with some Fortune 500+ clients
-          </p>
+          <p class="text">We have been working with some Fortune 500+ clients</p>
         </div>
         <div class="clients__imagesBlock">
-          <img
-            class="clients__images"
-            src="../assets/client1.svg"
-            alt="client1"
-          />
-          <img
-            class="clients__images"
-            src="../assets/client2.svg"
-            alt="client2"
-          />
-          <img
-            class="clients__images"
-            src="../assets/client3.svg"
-            alt="client3"
-          />
-          <img
-            class="clients__images"
-            src="../assets/client4.svg"
-            alt="client4"
-          />
-          <img
-            class="clients__images"
-            src="../assets/client5.svg"
-            alt="client5"
-          />
-          <img
-            class="clients__images"
-            src="../assets/client6.svg"
-            alt="client6"
-          />
-          <img
-            class="clients__images"
-            src="../assets/client3.svg"
-            alt="client7"
-          />
+          <img class="clients__images" src="../assets/client1.svg" alt="client1" />
+          <img class="clients__images" src="../assets/client2.svg" alt="client2" />
+          <img class="clients__images" src="../assets/client3.svg" alt="client3" />
+          <img class="clients__images" src="../assets/client4.svg" alt="client4" />
+          <img class="clients__images" src="../assets/client5.svg" alt="client5" />
+          <img class="clients__images" src="../assets/client6.svg" alt="client6" />
+          <img class="clients__images" src="../assets/client3.svg" alt="client7" />
         </div>
       </section>
       <section class="system">
         <div class="system__titleBlock">
-          <h1 class="system__title sectionTitle">
-            Manage your entire community in a single system
-          </h1>
+          <h1 class="system__title sectionTitle">Manage your entire community in a single system</h1>
           <p class="text">Who is Nextcent suitable for?</p>
         </div>
         <div class="system__cardList">
           <div class="system__infoCard">
-            <img
-              class="system__image"
-              src="../assets/membership.svg"
-              alt="membership"
-            />
-            <h3 class="system__cardTitle sectionTitle">
-              Membership Organisations
-            </h3>
-            <p class="text">
-              Our membership management software provides full automation of
-              membership renewals and payments
-            </p>
+            <img class="system__image" src="../assets/membership.svg" alt="membership" />
+            <h3 class="system__cardTitle sectionTitle">Membership Organisations</h3>
+            <p class="text">Our membership management software provides full automation of membership renewals and payments</p>
           </div>
           <div class="system__infoCard">
-            <img
-              class="system__image"
-              src="../assets/national.svg"
-              alt="membership"
-            />
-            <h3 class="system__cardTitle sectionTitle">
-              National Associations
-            </h3>
-            <p class="text">
-              Our membership management software provides full automation of
-              membership renewals and payments
-            </p>
+            <img class="system__image" src="../assets/national.svg" alt="membership" />
+            <h3 class="system__cardTitle sectionTitle">National Associations</h3>
+            <p class="text">Our membership management software provides full automation of membership renewals and payments</p>
           </div>
           <div class="system__infoCard">
-            <img
-              class="system__image"
-              src="../assets/clubs.svg"
-              alt="membership"
-            />
+            <img class="system__image" src="../assets/clubs.svg" alt="membership" />
             <h3 class="system__cardTitle sectionTitle">Clubs And Groups</h3>
-            <p class="text">
-              Our membership management software provides full automation of
-              membership renewals and payments
-            </p>
+            <p class="text">Our membership management software provides full automation of membership renewals and payments</p>
           </div>
         </div>
       </section>
@@ -201,13 +119,9 @@
           <div class="popular__text">
             <h2 class="popular__title">
               <span class="popular__title-dark">Helping a local</span>
-              <span class="popular__title-accent"
-                >business reinvent itself</span
-              >
+              <span class="popular__title-accent">business reinvent itself</span>
             </h2>
-            <p class="popular__subtitle">
-              We reached here with our hard work and dedication
-            </p>
+            <p class="popular__subtitle">We reached here with our hard work and dedication</p>
           </div>
           <div class="popular__stats">
             <div class="popular__stat">
@@ -253,48 +167,33 @@
         <div class="blog__container">
           <div class="blog__header">
             <h2 class="blog__title">Caring is the new marketing</h2>
-            <p class="blog__description">
-              The Nexcent blog is the best place to read about the latest
-              membership insights, trends and more. See who's joining the
-              community, read about how our community are increasing their
-              membership income and lot's more.
-            </p>
+            <p class="blog__description">The Nexcent blog is the best place to read about the latest membership insights, trends and more.</p>
           </div>
-
           <div class="blog__grid">
             <div class="blog__card">
               <div class="blog__card-image">
                 <img src="../assets/image 18.svg" alt="Blog post image" />
               </div>
               <div class="blog__card-content">
-                <h3 class="blog__card-title">
-                  Creating Streamlined Safeguarding Processes with OneRen
-                </h3>
+                <h3 class="blog__card-title">Creating Streamlined Safeguarding Processes with OneRen</h3>
                 <a href="#" class="blog__readmore">Readmore <span>→</span></a>
               </div>
             </div>
-
             <div class="blog__card">
               <div class="blog__card-image">
                 <img src="../assets/image 19.svg" alt="Blog post image" />
               </div>
               <div class="blog__card-content">
-                <h3 class="blog__card-title">
-                  What are your safeguarding responsibilities and how can you
-                  manage them?
-                </h3>
+                <h3 class="blog__card-title">What are your safeguarding responsibilities and how can you manage them?</h3>
                 <a href="#" class="blog__readmore">Readmore <span>→</span></a>
               </div>
             </div>
-
             <div class="blog__card">
               <div class="blog__card-image">
                 <img src="../assets/image 20.svg" alt="Blog post image" />
               </div>
               <div class="blog__card-content">
-                <h3 class="blog__card-title">
-                  Revamping the Membership Model with Triathlon Australia
-                </h3>
+                <h3 class="blog__card-title">Revamping the Membership Model with Triathlon Australia</h3>
                 <a href="#" class="blog__readmore">Readmore <span>→</span></a>
               </div>
             </div>
@@ -302,7 +201,7 @@
         </div>
       </section>
     </main>
-    <button class="scroll-to-top visible" title="Наверх">↑</button>
+    <button class="scroll-to-top" title="Наверх">↑</button>
     <script src="../js/index.js" defer></script>
   </body>
 </html>
